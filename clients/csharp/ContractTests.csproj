@@ -10,7 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NJsonSchema" Version="11.6.2" />
-    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.1" />
     <PackageReference Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
 </Project>
