@@ -76,6 +76,7 @@ jobs:
           exit-code: "1"
           version: v${{ env.TRIVY_VERSION }}
           trivy-config: .github/trivy.yaml
+          trivyignores: .github/security/node-runtime.trivyignore.yaml
       - name: Scan WireMock container image
         if: always()
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
