@@ -18,6 +18,7 @@ export async function downloadWireMockArtifact(wiremockVersion, wiremockSha256) 
   let artifactPath;
   const digest = (content) => createHash('sha256').update(content).digest('hex');
   const artifactUrls = [
+    `https://maven-central.storage-download.googleapis.com/maven2/org/wiremock/wiremock-standalone/${wiremockVersion}/${artifactName}`,
     `https://repo.maven.apache.org/maven2/org/wiremock/wiremock-standalone/${wiremockVersion}/${artifactName}`,
     `https://repo1.maven.org/maven2/org/wiremock/wiremock-standalone/${wiremockVersion}/${artifactName}`,
   ];
@@ -39,7 +40,7 @@ export async function downloadWireMockArtifact(wiremockVersion, wiremockSha256) 
     if (!download || download.exitCode !== 0) {
       const detail = download?.stderr.trim();
       const result = download?.signal ? `signal ${download.signal}` : `exit code ${download?.exitCode ?? 'unknown'}`;
-      throw new Error(`WireMock download failed from Maven Central mirrors${detail ? `: ${detail}` : ` with ${result}`}`);
+      throw new Error(`WireMock download failed from Maven Central sources${detail ? `: ${detail}` : ` with ${result}`}`);
     }
 
     const { size } = fstatSync(descriptor);
