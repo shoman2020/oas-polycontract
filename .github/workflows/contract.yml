@@ -161,6 +161,7 @@ jobs:
           POLYCONTRACT_PIPELINE_PROFILE: native
           POLYCONTRACT_NATIVE_CLIENTS: ${{ matrix.client }}
           PIPELINE_TIMINGS_FILE: ${{ runner.temp }}/pipeline-timings-${{ matrix.client }}.csv
+          TESTCONTAINERS_RYUK_DISABLED: "true"
         run: bash ./run.sh
 
       - name: Upload stack timings
