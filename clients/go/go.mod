@@ -2,7 +2,7 @@ module oas-polycontract-go-client
 
 go 1.26
 
-require github.com/getkin/kin-openapi v0.153.0
+require github.com/getkin/kin-openapi v0.154.0
 
 require (
 	github.com/go-openapi/jsonpointer v0.22.5 // indirect
