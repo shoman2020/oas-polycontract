@@ -36,14 +36,25 @@ jobs:
         run: |
           artifact="$RUNNER_TEMP/oas-polycontract/wiremock-standalone-${WIREMOCK_VERSION}.jar"
           artifact_path="org/wiremock/wiremock-standalone/${WIREMOCK_VERSION}/wiremock-standalone-${WIREMOCK_VERSION}.jar"
-          primary_url="https://repo.maven.apache.org/maven2/${artifact_path}"
-          fallback_url="https://repo1.maven.org/maven2/${artifact_path}"
+          artifact_urls=(
+            "https://maven-central.storage-download.googleapis.com/maven2/${artifact_path}"
+            "https://repo.maven.apache.org/maven2/${artifact_path}"
+            "https://repo1.maven.org/maven2/${artifact_path}"
+          )
           curl_args=(--fail --location --connect-timeout 15 --max-time 60 --retry 3 --retry-all-errors --retry-delay 2 --retry-max-time 90)
           mkdir -p "$(dirname "$artifact")"
-          if ! curl "${curl_args[@]}" --output "$artifact" "$primary_url"; then
-            echo "Primary Maven Central host failed; retrying the verified artifact from its mirror."
+          downloaded=false
+          for artifact_url in "${artifact_urls[@]}"; do
             rm -f "$artifact"
-            curl "${curl_args[@]}" --output "$artifact" "$fallback_url"
+            if curl "${curl_args[@]}" --output "$artifact" "$artifact_url"; then
+              downloaded=true
+              break
+            fi
+            echo "WireMock mirror failed; trying the next source."
+          done
+          if [[ "$downloaded" != true ]]; then
+            echo "Unable to download the pinned WireMock artifact from any source." >&2
+            exit 1
           fi
           printf '%s  %s\n' "$WIREMOCK_SHA256" "$artifact" | sha256sum --check
 
