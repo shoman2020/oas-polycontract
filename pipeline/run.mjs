@@ -34,6 +34,7 @@ const versions = readVersionPins(join(repositoryRoot, '.github/versions.env'), [
   'SCHEMATHESIS_VERSION',
   'SPECMATIC_VERSION',
   'SPECMATIC_OPENJDK_VERSION',
+  'SPECMATIC_OPENSSL_VERSION',
   'SPECTRAL_VERSION',
   'TESTCONTAINERS_RYUK_VERSION',
   'NODE_TEST_IMAGE',
@@ -228,10 +229,16 @@ class ContractPipeline {
       timeout: 300_000,
       entrypoint: ['/bin/sh', '-c'],
       user: '0',
-      environment: { SPECMATIC_OPENJDK_VERSION: versions.SPECMATIC_OPENJDK_VERSION },
+      environment: {
+        SPECMATIC_OPENJDK_VERSION: versions.SPECMATIC_OPENJDK_VERSION,
+        SPECMATIC_OPENSSL_VERSION: versions.SPECMATIC_OPENSSL_VERSION,
+      },
       waitStrategy: Wait.forLogMessage(new RegExp(marker), 1),
       command: [
-        'apk add --upgrade --no-cache "openjdk-17-default-jvm>=${SPECMATIC_OPENJDK_VERSION}" '
+        'apk upgrade --no-cache && '
+          + 'apk add --upgrade --no-cache "openssl-4.0-libcrypto>=${SPECMATIC_OPENSSL_VERSION}" '
+          + '"openssl-4.0-libssl>=${SPECMATIC_OPENSSL_VERSION}" '
+          + '"openjdk-17-default-jvm>=${SPECMATIC_OPENJDK_VERSION}" '
           + '"openjdk-17-jre>=${SPECMATIC_OPENJDK_VERSION}" && java -version '
           + `&& echo ${marker} && sleep infinity`,
       ],
