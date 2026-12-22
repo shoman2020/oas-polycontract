@@ -187,7 +187,8 @@ class ContractPipeline {
     })
       .withEntrypoint(['/bin/sh', '-c'])
       .withCommand([
-        'apk upgrade --no-cache && '\n          + `npm install --global npm@${versions.NPM_VERSION} --no-audit --no-fund --cache=${npmCacheDirectory} && `
+        'apk upgrade --no-cache && '
+          + `npm install --global npm@${versions.NPM_VERSION} --no-audit --no-fund --cache=${npmCacheDirectory} && `
           + `test "$(npm --version)" = "${versions.NPM_VERSION}" && `
           + `rm -rf ${npmCacheDirectory} && echo ${marker} && sleep infinity`,
       ]);
