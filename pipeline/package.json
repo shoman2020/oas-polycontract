@@ -11,7 +11,7 @@
     "test": "node --check run.mjs && node --check services.mjs && node --test config.test.mjs commands.test.mjs stage-report.test.mjs services.test.mjs ../clients/shared/feature-cases.test.mjs ../evals/markdown-shell-paths.test.mjs"
   },
   "devDependencies": {
-    "testcontainers": "12.2.2",
+    "testcontainers": "12.2.3",
     "yaml": "2.9.1"
   },
   "overrides": {
