@@ -35,6 +35,7 @@ const versions = readVersionPins(join(repositoryRoot, '.github/versions.env'), [
   'SPECMATIC_VERSION',
   'SPECMATIC_OPENJDK_VERSION',
   'SPECMATIC_OPENSSL_VERSION',
+  'SPECMATIC_GLIBC_VERSION',
   'SPECTRAL_VERSION',
   'TESTCONTAINERS_RYUK_VERSION',
   'NODE_TEST_IMAGE',
@@ -186,7 +187,8 @@ class ContractPipeline {
     })
       .withEntrypoint(['/bin/sh', '-c'])
       .withCommand([
-        `npm install --global npm@${versions.NPM_VERSION} --no-audit --no-fund --cache=${npmCacheDirectory} && `
+        'apk upgrade --no-cache && '
+          + `npm install --global npm@${versions.NPM_VERSION} --no-audit --no-fund --cache=${npmCacheDirectory} && `
           + `test "$(npm --version)" = "${versions.NPM_VERSION}" && `
           + `rm -rf ${npmCacheDirectory} && echo ${marker} && sleep infinity`,
       ]);
@@ -232,11 +234,16 @@ class ContractPipeline {
       environment: {
         SPECMATIC_OPENJDK_VERSION: versions.SPECMATIC_OPENJDK_VERSION,
         SPECMATIC_OPENSSL_VERSION: versions.SPECMATIC_OPENSSL_VERSION,
+        SPECMATIC_GLIBC_VERSION: versions.SPECMATIC_GLIBC_VERSION,
       },
       waitStrategy: Wait.forLogMessage(new RegExp(marker), 1),
       command: [
         'apk upgrade --no-cache && '
-          + 'apk add --upgrade --no-cache "openssl-4.0-libcrypto>=${SPECMATIC_OPENSSL_VERSION}" '
+          + 'apk add --upgrade --no-cache "glibc-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"ld-linux-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"libcrypt1-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"glibc-2.44-locale-posix>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"openssl-4.0-libcrypto>=${SPECMATIC_OPENSSL_VERSION}" '
           + '"openssl-4.0-libssl>=${SPECMATIC_OPENSSL_VERSION}" '
           + '"openjdk-17-default-jvm>=${SPECMATIC_OPENJDK_VERSION}" '
           + '"openjdk-17-jre>=${SPECMATIC_OPENJDK_VERSION}" && java -version '
