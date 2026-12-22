@@ -7,7 +7,7 @@ edition = "2024"
 percent-encoding = "=2.3.2"
 reqwest = { version = "=0.13.5", features = ["json", "rustls"] }
 serde_json = "=1.0.157"
-tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "=1.54.2", features = ["macros", "rt-multi-thread"] }
 
 [dev-dependencies]
 jsonschema = "=0.66.1"
