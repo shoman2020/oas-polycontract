@@ -35,6 +35,7 @@ const versions = readVersionPins(join(repositoryRoot, '.github/versions.env'), [
   'SPECMATIC_VERSION',
   'SPECMATIC_OPENJDK_VERSION',
   'SPECMATIC_OPENSSL_VERSION',
+  'SPECMATIC_GLIBC_VERSION',
   'SPECTRAL_VERSION',
   'TESTCONTAINERS_RYUK_VERSION',
   'NODE_TEST_IMAGE',
@@ -232,11 +233,13 @@ class ContractPipeline {
       environment: {
         SPECMATIC_OPENJDK_VERSION: versions.SPECMATIC_OPENJDK_VERSION,
         SPECMATIC_OPENSSL_VERSION: versions.SPECMATIC_OPENSSL_VERSION,
+        SPECMATIC_GLIBC_VERSION: versions.SPECMATIC_GLIBC_VERSION,
       },
       waitStrategy: Wait.forLogMessage(new RegExp(marker), 1),
       command: [
         'apk upgrade --no-cache && '
-          + 'apk add --upgrade --no-cache "openssl-4.0-libcrypto>=${SPECMATIC_OPENSSL_VERSION}" '
+          + 'apk add --upgrade --no-cache "glibc-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"openssl-4.0-libcrypto>=${SPECMATIC_OPENSSL_VERSION}" '
           + '"openssl-4.0-libssl>=${SPECMATIC_OPENSSL_VERSION}" '
           + '"openjdk-17-default-jvm>=${SPECMATIC_OPENJDK_VERSION}" '
           + '"openjdk-17-jre>=${SPECMATIC_OPENJDK_VERSION}" && java -version '
