@@ -187,7 +187,7 @@ class ContractPipeline {
     })
       .withEntrypoint(['/bin/sh', '-c'])
       .withCommand([
-        `npm install --global npm@${versions.NPM_VERSION} --no-audit --no-fund --cache=${npmCacheDirectory} && `
+        'apk upgrade --no-cache && '\n          + `npm install --global npm@${versions.NPM_VERSION} --no-audit --no-fund --cache=${npmCacheDirectory} && `
           + `test "$(npm --version)" = "${versions.NPM_VERSION}" && `
           + `rm -rf ${npmCacheDirectory} && echo ${marker} && sleep infinity`,
       ]);
@@ -239,6 +239,9 @@ class ContractPipeline {
       command: [
         'apk upgrade --no-cache && '
           + 'apk add --upgrade --no-cache "glibc-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"ld-linux-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"libcrypt1-2.44>=${SPECMATIC_GLIBC_VERSION}" '
+          + '"glibc-2.44-locale-posix>=${SPECMATIC_GLIBC_VERSION}" '
           + '"openssl-4.0-libcrypto>=${SPECMATIC_OPENSSL_VERSION}" '
           + '"openssl-4.0-libssl>=${SPECMATIC_OPENSSL_VERSION}" '
           + '"openjdk-17-default-jvm>=${SPECMATIC_OPENJDK_VERSION}" '
